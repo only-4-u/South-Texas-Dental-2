@@ -1,0 +1,907 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>South Texas Dental | Fast & Reliable Dental Care in Houston</title>
+  <meta name="description" content="Experience clean, professional dental care at South Texas Dental in Houston. Friendly staff, fast service, same-day appointments. Book your appointment today!" />
+  <meta name="keywords" content="dental clinic Houston, teeth cleaning Houston, dentist Houston TX, South Texas Dental, emergency dental care Houston" />
+
+  <!-- Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display:ital@0;1&family=DM+Sans:wght@300;400;500;600;700&display=swap" rel="stylesheet" />
+
+  <!-- JSON-LD Structured Data -->
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "Dentist",
+    "name": "South Texas Dental",
+    "address": {
+      "@type": "PostalAddress",
+      "streetAddress": "12052 East Fwy",
+      "addressLocality": "Houston",
+      "addressRegion": "TX",
+      "postalCode": "77029"
+    },
+    "telephone": "+17134515700",
+    "url": "https://southtexasdental.com",
+    "aggregateRating": {
+      "@type": "AggregateRating",
+      "ratingValue": "4.9",
+      "reviewCount": "320"
+    }
+  }
+  </script>
+
+  <style>
+    :root {
+      --white: #ffffff;
+      --blue: #1E90FF;
+      --blue-dark: #0070e0;
+      --blue-light: #e8f4ff;
+      --blue-subtle: #f0f8ff;
+      --gray: #F5F5F5;
+      --gray-mid: #e0e0e0;
+      --text: #0d1b2a;
+      --text-muted: #5a6a7a;
+      --radius: 16px;
+      --radius-sm: 8px;
+      --shadow: 0 4px 24px rgba(30,144,255,0.10);
+      --shadow-lg: 0 12px 48px rgba(30,144,255,0.18);
+    }
+
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      font-family: 'DM Sans', sans-serif;
+      color: var(--text);
+      background: var(--white);
+      overflow-x: hidden;
+    }
+
+    /* ─── TYPOGRAPHY ─── */
+    h1, h2, h3 { font-family: 'DM Serif Display', serif; line-height: 1.15; }
+    h1 { font-size: clamp(2.4rem, 5vw, 3.8rem); }
+    h2 { font-size: clamp(1.8rem, 3.5vw, 2.6rem); }
+    h3 { font-size: 1.15rem; font-family: 'DM Sans', sans-serif; font-weight: 600; }
+    p { line-height: 1.7; color: var(--text-muted); }
+
+    /* ─── NAV ─── */
+    nav {
+      position: fixed; top: 0; left: 0; right: 0; z-index: 1000;
+      background: rgba(255,255,255,0.92);
+      backdrop-filter: blur(12px);
+      border-bottom: 1px solid var(--gray-mid);
+      padding: 0 5%;
+      display: flex; align-items: center; justify-content: space-between;
+      height: 70px;
+      transition: box-shadow 0.3s;
+    }
+    nav.scrolled { box-shadow: 0 2px 20px rgba(0,0,0,0.08); }
+
+    .nav-logo {
+      display: flex; align-items: center; gap: 10px;
+      text-decoration: none;
+    }
+    .nav-logo-icon {
+      width: 38px; height: 38px; background: var(--blue); border-radius: 10px;
+      display: flex; align-items: center; justify-content: center;
+    }
+    .nav-logo-icon svg { width: 22px; height: 22px; fill: white; }
+    .nav-logo-text { font-family: 'DM Serif Display', serif; font-size: 1.1rem; color: var(--text); }
+    .nav-logo-text span { color: var(--blue); }
+
+    .nav-links { display: flex; gap: 32px; list-style: none; }
+    .nav-links a {
+      text-decoration: none; color: var(--text-muted); font-size: 0.9rem; font-weight: 500;
+      transition: color 0.2s;
+    }
+    .nav-links a:hover { color: var(--blue); }
+
+    .nav-cta {
+      display: flex; gap: 10px;
+    }
+    .btn {
+      display: inline-flex; align-items: center; gap: 7px;
+      padding: 11px 22px; border-radius: 50px; font-weight: 600;
+      font-family: 'DM Sans', sans-serif; font-size: 0.88rem;
+      text-decoration: none; cursor: pointer; border: none;
+      transition: all 0.22s; white-space: nowrap;
+    }
+    .btn-primary {
+      background: var(--blue); color: white;
+    }
+    .btn-primary:hover { background: var(--blue-dark); transform: translateY(-1px); box-shadow: 0 4px 16px rgba(30,144,255,0.35); }
+    .btn-outline {
+      background: transparent; color: var(--blue); border: 2px solid var(--blue);
+    }
+    .btn-outline:hover { background: var(--blue-light); }
+
+    /* hamburger */
+    .hamburger { display: none; flex-direction: column; gap: 5px; cursor: pointer; padding: 4px; }
+    .hamburger span { width: 24px; height: 2px; background: var(--text); border-radius: 2px; transition: all 0.3s; }
+
+    /* ─── HERO ─── */
+    #hero {
+      min-height: 100vh;
+      padding-top: 70px;
+      display: grid; grid-template-columns: 1fr 1fr; align-items: center;
+      gap: 0;
+      overflow: hidden;
+    }
+
+    .hero-left {
+      padding: 80px 5% 80px 8%;
+      animation: fadeInUp 0.8s ease both;
+    }
+    .hero-badge {
+      display: inline-flex; align-items: center; gap: 6px;
+      background: var(--blue-light); color: var(--blue);
+      padding: 6px 14px; border-radius: 50px; font-size: 0.8rem; font-weight: 600;
+      margin-bottom: 24px;
+    }
+    .hero-badge::before {
+      content: ''; width: 7px; height: 7px; background: var(--blue); border-radius: 50%;
+      animation: pulse 2s infinite;
+    }
+    @keyframes pulse {
+      0%,100% { opacity:1; transform:scale(1); }
+      50% { opacity:0.5; transform:scale(1.4); }
+    }
+
+    .hero-left h1 { margin-bottom: 20px; color: var(--text); }
+    .hero-left h1 em { color: var(--blue); font-style: normal; }
+    .hero-left .subtitle {
+      font-size: 1.1rem; color: var(--text-muted); max-width: 440px; margin-bottom: 36px;
+    }
+    .hero-btns { display: flex; gap: 12px; flex-wrap: wrap; margin-bottom: 48px; }
+    .hero-stats { display: flex; gap: 36px; }
+    .stat-item { text-align: center; }
+    .stat-num { font-family: 'DM Serif Display', serif; font-size: 2rem; color: var(--text); }
+    .stat-label { font-size: 0.78rem; color: var(--text-muted); font-weight: 500; }
+
+    .hero-right {
+      position: relative; height: 100vh;
+      background: linear-gradient(135deg, var(--blue-light) 0%, #c8e6ff 100%);
+      overflow: hidden;
+      animation: fadeIn 1s ease 0.2s both;
+    }
+    .hero-img-placeholder {
+      position: absolute; inset: 0;
+      background:
+        linear-gradient(180deg, rgba(255,255,255,0) 60%, rgba(255,255,255,0.08) 100%),
+        linear-gradient(135deg, #e0f2ff 0%, #b8dcff 50%, #90c8ff 100%);
+      display: flex; align-items: center; justify-content: center;
+    }
+    /* Decorative dental SVG illustration */
+    .hero-illustration { width: 70%; max-width: 420px; opacity: 0.85; }
+    .hero-card {
+      position: absolute; bottom: 60px; left: -30px;
+      background: white; border-radius: 16px; padding: 18px 22px;
+      box-shadow: var(--shadow-lg);
+      display: flex; align-items: center; gap: 14px;
+      animation: floatCard 4s ease-in-out infinite;
+      min-width: 220px;
+    }
+    @keyframes floatCard {
+      0%,100% { transform: translateY(0); }
+      50% { transform: translateY(-10px); }
+    }
+    .card-icon { width: 44px; height: 44px; background: var(--blue-light); border-radius: 12px; display: flex; align-items: center; justify-content: center; flex-shrink: 0; }
+    .card-icon svg { width: 24px; height: 24px; }
+    .card-text-top { font-weight: 700; font-size: 0.95rem; color: var(--text); }
+    .card-text-bot { font-size: 0.78rem; color: var(--text-muted); }
+    .hero-card2 {
+      position: absolute; top: 100px; right: -10px;
+      background: white; border-radius: 16px; padding: 14px 18px;
+      box-shadow: var(--shadow-lg);
+      animation: floatCard 4s ease-in-out 2s infinite;
+      min-width: 160px;
+    }
+    .stars { color: #f5a623; font-size: 1rem; letter-spacing: 1px; }
+    .hero-card2 .card-text-top { font-size: 0.85rem; margin-top: 4px; }
+
+    @keyframes fadeInUp {
+      from { opacity: 0; transform: translateY(30px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+    @keyframes fadeIn {
+      from { opacity: 0; }
+      to { opacity: 1; }
+    }
+
+    /* ─── SECTIONS ─── */
+    section { padding: 90px 8%; }
+    .section-label {
+      display: inline-block; color: var(--blue); font-size: 0.78rem; font-weight: 700;
+      text-transform: uppercase; letter-spacing: 2px; margin-bottom: 12px;
+    }
+    .section-title { margin-bottom: 16px; }
+    .section-sub { font-size: 1rem; max-width: 520px; margin-bottom: 52px; }
+    .section-header { text-align: center; }
+    .section-header .section-sub { margin: 0 auto 52px; }
+
+    /* ─── TRUST ─── */
+    #trust { background: var(--gray); }
+    .trust-grid {
+      display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 24px;
+    }
+    .trust-card {
+      background: white; border-radius: var(--radius);
+      padding: 32px 28px;
+      transition: transform 0.25s, box-shadow 0.25s;
+      border: 1px solid transparent;
+    }
+    .trust-card:hover { transform: translateY(-6px); box-shadow: var(--shadow-lg); border-color: var(--blue-light); }
+    .trust-icon {
+      width: 54px; height: 54px; background: var(--blue-light);
+      border-radius: 14px; display: flex; align-items: center; justify-content: center;
+      margin-bottom: 18px; transition: background 0.25s;
+    }
+    .trust-card:hover .trust-icon { background: var(--blue); }
+    .trust-icon svg { width: 28px; height: 28px; transition: stroke 0.25s; }
+    .trust-card:hover .trust-icon svg { filter: brightness(0) invert(1); }
+    .trust-card h3 { margin-bottom: 8px; }
+
+    /* ─── SERVICES ─── */
+    #services { background: white; }
+    .services-grid {
+      display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+      gap: 20px;
+    }
+    .service-card {
+      border: 1.5px solid var(--gray-mid); border-radius: var(--radius);
+      padding: 30px 24px; text-align: center;
+      transition: all 0.25s; cursor: pointer;
+      position: relative; overflow: hidden;
+    }
+    .service-card::before {
+      content: ''; position: absolute; inset: 0;
+      background: linear-gradient(135deg, var(--blue) 0%, var(--blue-dark) 100%);
+      opacity: 0; transition: opacity 0.25s;
+    }
+    .service-card:hover::before { opacity: 1; }
+    .service-card:hover { transform: translateY(-4px); box-shadow: var(--shadow-lg); border-color: var(--blue); }
+    .service-card:hover * { color: white !important; }
+    .service-card:hover .svc-icon { background: rgba(255,255,255,0.2); }
+
+    .svc-icon {
+      width: 56px; height: 56px; background: var(--blue-light);
+      border-radius: 14px; display: flex; align-items: center; justify-content: center;
+      margin: 0 auto 16px; position: relative; z-index: 1; transition: background 0.25s;
+    }
+    .svc-icon svg { width: 28px; height: 28px; }
+    .service-card h3 { position: relative; z-index: 1; margin-bottom: 8px; }
+    .service-card p { font-size: 0.83rem; position: relative; z-index: 1; margin-bottom: 18px; }
+    .service-card .btn { position: relative; z-index: 1; font-size: 0.8rem; padding: 8px 18px; }
+    .service-card:hover .btn { background: white; color: var(--blue); }
+
+    /* ─── REVIEWS ─── */
+    #reviews { background: var(--blue-subtle); }
+    .reviews-slider { display: flex; gap: 24px; overflow-x: auto; padding-bottom: 16px; scroll-snap-type: x mandatory; }
+    .reviews-slider::-webkit-scrollbar { height: 4px; }
+    .reviews-slider::-webkit-scrollbar-thumb { background: var(--blue-light); border-radius: 4px; }
+    .review-card {
+      min-width: 300px; max-width: 340px; flex-shrink: 0;
+      background: white; border-radius: var(--radius);
+      padding: 28px 24px; box-shadow: var(--shadow);
+      scroll-snap-align: start;
+    }
+    .review-stars { color: #f5a623; font-size: 1.1rem; margin-bottom: 14px; }
+    .review-text { font-size: 0.92rem; margin-bottom: 18px; font-style: italic; }
+    .reviewer { display: flex; align-items: center; gap: 12px; }
+    .reviewer-avatar {
+      width: 40px; height: 40px; border-radius: 50%;
+      display: flex; align-items: center; justify-content: center;
+      font-weight: 700; color: white; font-size: 0.9rem; flex-shrink: 0;
+    }
+    .reviewer-name { font-weight: 600; font-size: 0.88rem; color: var(--text); }
+    .reviewer-sub { font-size: 0.75rem; color: var(--text-muted); }
+
+    /* ─── WHY CHOOSE ─── */
+    #why { background: var(--text); }
+    #why .section-label { color: #7bc7ff; }
+    #why .section-title { color: white; }
+    #why .section-sub { color: rgba(255,255,255,0.6); }
+    .why-grid {
+      display: grid; grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
+      gap: 20px;
+    }
+    .why-card {
+      background: rgba(255,255,255,0.06); border: 1px solid rgba(255,255,255,0.1);
+      border-radius: var(--radius); padding: 28px 24px;
+      transition: all 0.25s;
+    }
+    .why-card:hover { background: rgba(30,144,255,0.15); border-color: var(--blue); transform: translateY(-4px); }
+    .why-icon {
+      width: 50px; height: 50px; background: rgba(30,144,255,0.2);
+      border-radius: 12px; display: flex; align-items: center; justify-content: center;
+      margin-bottom: 16px;
+    }
+    .why-icon svg { width: 26px; height: 26px; stroke: var(--blue); }
+    .why-card h3 { color: white; margin-bottom: 8px; }
+    .why-card p { color: rgba(255,255,255,0.55); font-size: 0.88rem; }
+
+    /* ─── APPOINTMENT FORM ─── */
+    #appointment { background: white; }
+    .form-wrapper {
+      max-width: 720px; margin: 0 auto;
+      background: var(--gray); border-radius: 24px;
+      padding: 52px 48px;
+      box-shadow: var(--shadow);
+    }
+    .form-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; }
+    .form-group { display: flex; flex-direction: column; gap: 6px; }
+    .form-group.full { grid-column: 1 / -1; }
+    label { font-size: 0.82rem; font-weight: 600; color: var(--text); }
+    input, select {
+      padding: 13px 16px; border: 1.5px solid var(--gray-mid);
+      border-radius: var(--radius-sm); font-family: 'DM Sans', sans-serif;
+      font-size: 0.92rem; color: var(--text); background: white;
+      transition: border-color 0.2s, box-shadow 0.2s; outline: none;
+    }
+    input:focus, select:focus {
+      border-color: var(--blue);
+      box-shadow: 0 0 0 3px rgba(30,144,255,0.12);
+    }
+    .form-submit { grid-column: 1 / -1; }
+    .btn-submit {
+      width: 100%; padding: 15px; font-size: 1rem; border-radius: 50px;
+      background: var(--blue); color: white; font-weight: 700; border: none;
+      cursor: pointer; transition: all 0.25s; font-family: 'DM Sans', sans-serif;
+    }
+    .btn-submit:hover { background: var(--blue-dark); box-shadow: 0 6px 24px rgba(30,144,255,0.35); transform: translateY(-2px); }
+    .form-note { text-align: center; font-size: 0.78rem; color: var(--text-muted); margin-top: 14px; }
+
+    /* ─── CTA BANNER ─── */
+    #cta {
+      background: linear-gradient(135deg, var(--blue) 0%, var(--blue-dark) 100%);
+      padding: 80px 8%; text-align: center;
+    }
+    #cta h2 { color: white; margin-bottom: 14px; }
+    #cta p { color: rgba(255,255,255,0.8); max-width: 480px; margin: 0 auto 32px; }
+    .btn-white {
+      background: white; color: var(--blue);
+    }
+    .btn-white:hover { background: var(--blue-light); transform: translateY(-2px); box-shadow: 0 6px 24px rgba(0,0,0,0.15); }
+
+    /* ─── FOOTER ─── */
+    footer {
+      background: var(--text); padding: 52px 8% 30px;
+    }
+    .footer-grid {
+      display: grid; grid-template-columns: 2fr 1fr 1fr;
+      gap: 48px; margin-bottom: 40px;
+    }
+    .footer-brand .nav-logo-text { color: white; font-size: 1.15rem; }
+    .footer-brand p { color: rgba(255,255,255,0.5); font-size: 0.88rem; margin-top: 14px; max-width: 280px; }
+    .footer-col h4 { color: white; font-size: 0.9rem; font-weight: 700; margin-bottom: 18px; }
+    .footer-col ul { list-style: none; display: flex; flex-direction: column; gap: 10px; }
+    .footer-col ul a { color: rgba(255,255,255,0.5); text-decoration: none; font-size: 0.88rem; transition: color 0.2s; }
+    .footer-col ul a:hover { color: var(--blue); }
+    .footer-contact { display: flex; flex-direction: column; gap: 12px; }
+    .contact-item { display: flex; align-items: flex-start; gap: 10px; color: rgba(255,255,255,0.55); font-size: 0.88rem; }
+    .contact-item a { color: var(--blue); text-decoration: none; }
+    .contact-item a:hover { text-decoration: underline; }
+    .footer-bottom {
+      border-top: 1px solid rgba(255,255,255,0.08);
+      padding-top: 24px; display: flex; justify-content: space-between; align-items: center;
+    }
+    .footer-bottom p { color: rgba(255,255,255,0.3); font-size: 0.8rem; }
+    .footer-links { display: flex; gap: 20px; }
+    .footer-links a { color: rgba(255,255,255,0.3); font-size: 0.8rem; text-decoration: none; transition: color 0.2s; }
+    .footer-links a:hover { color: var(--blue); }
+
+    /* ─── STICKY CALL BUTTON ─── */
+    .sticky-call {
+      display: none;
+      position: fixed; bottom: 24px; right: 20px; z-index: 9999;
+      background: var(--blue); color: white;
+      border-radius: 50px; padding: 14px 22px;
+      font-family: 'DM Sans', sans-serif; font-weight: 700; font-size: 0.9rem;
+      text-decoration: none; box-shadow: 0 4px 20px rgba(30,144,255,0.45);
+      align-items: center; gap: 8px;
+      animation: bounceIn 0.5s ease 1s both;
+      transition: all 0.2s;
+    }
+    .sticky-call:hover { background: var(--blue-dark); transform: scale(1.04); }
+    @keyframes bounceIn {
+      from { opacity: 0; transform: scale(0.8); }
+      to { opacity: 1; transform: scale(1); }
+    }
+
+    /* ─── MOBILE NAV MENU ─── */
+    .mobile-menu {
+      display: none; position: fixed; top: 70px; left: 0; right: 0;
+      background: white; border-bottom: 1px solid var(--gray-mid);
+      padding: 24px 8%; z-index: 999; flex-direction: column; gap: 18px;
+      box-shadow: 0 8px 24px rgba(0,0,0,0.08);
+    }
+    .mobile-menu.open { display: flex; }
+    .mobile-menu a {
+      color: var(--text); text-decoration: none; font-weight: 500; font-size: 1rem;
+    }
+    .mobile-menu .btn { width: 100%; justify-content: center; }
+
+    /* ─── RESPONSIVE ─── */
+    @media (max-width: 900px) {
+      #hero { grid-template-columns: 1fr; }
+      .hero-right { display: none; }
+      .hero-left { padding: 60px 6%; }
+      .nav-links { display: none; }
+      .nav-cta .btn-outline { display: none; }
+      .hamburger { display: flex; }
+      .sticky-call { display: flex; }
+      section { padding: 70px 6%; }
+      .form-grid { grid-template-columns: 1fr; }
+      .form-group.full { grid-column: 1; }
+      .form-wrapper { padding: 32px 24px; }
+      .footer-grid { grid-template-columns: 1fr; gap: 32px; }
+    }
+    @media (max-width: 600px) {
+      .hero-stats { gap: 20px; }
+      .stat-num { font-size: 1.6rem; }
+      .footer-bottom { flex-direction: column; gap: 12px; text-align: center; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- NAV -->
+  <nav id="navbar">
+    <a href="#" class="nav-logo" aria-label="South Texas Dental Home">
+      <div class="nav-logo-icon">
+        <svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+          <path d="M12 2C8 2 5 5 5 9c0 2.5 1 4.5 2 6.5C8.5 18.5 9 21 9 21h1.5c0 0-.5-3.5 1.5-3.5s1.5 3.5 1.5 3.5H15c0 0 .5-2.5 2-5.5C18 13.5 19 11.5 19 9c0-4-3-7-7-7z"/>
+        </svg>
+      </div>
+      <span class="nav-logo-text">South Texas <span>Dental</span></span>
+    </a>
+    <ul class="nav-links" role="navigation" aria-label="Main navigation">
+      <li><a href="#trust">About</a></li>
+      <li><a href="#services">Services</a></li>
+      <li><a href="#reviews">Reviews</a></li>
+      <li><a href="#appointment">Book</a></li>
+    </ul>
+    <div class="nav-cta">
+      <a href="tel:+17134515700" class="btn btn-outline" aria-label="Call South Texas Dental">📞 Call Now</a>
+      <a href="#appointment" class="btn btn-primary">Book Appointment</a>
+    </div>
+    <button class="hamburger" id="hamburgerBtn" aria-label="Open menu" aria-expanded="false">
+      <span></span><span></span><span></span>
+    </button>
+  </nav>
+
+  <!-- MOBILE MENU -->
+  <div class="mobile-menu" id="mobileMenu" role="navigation" aria-label="Mobile navigation">
+    <a href="#trust" onclick="closeMenu()">About</a>
+    <a href="#services" onclick="closeMenu()">Services</a>
+    <a href="#reviews" onclick="closeMenu()">Reviews</a>
+    <a href="tel:+17134515700" class="btn btn-outline" aria-label="Call us">📞 713-451-5700</a>
+    <a href="#appointment" class="btn btn-primary" onclick="closeMenu()">Book Appointment</a>
+  </div>
+
+  <!-- HERO -->
+  <section id="hero" aria-labelledby="hero-heading">
+    <div class="hero-left">
+      <div class="hero-badge">Houston's Trusted Dental Clinic</div>
+      <h1 id="hero-heading">Fast &amp; Reliable<br /><em>Dental Care</em><br />in Houston</h1>
+      <p class="subtitle">Clean, professional, and patient-focused dental services for the whole family — same-day appointments available.</p>
+      <div class="hero-btns">
+        <a href="tel:+17134515700" class="btn btn-primary" aria-label="Call South Texas Dental at 713-451-5700">
+          <svg width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24" aria-hidden="true"><path d="M22 16.92v3a2 2 0 01-2.18 2 19.79 19.79 0 01-8.63-3.07A19.5 19.5 0 013.07 8.81 19.79 19.79 0 01.9 2.18 2 2 0 012.86.02h3a2 2 0 012 1.72 12.84 12.84 0 00.7 2.81 2 2 0 01-.45 2.11L7.09 7.91a16 16 0 006 6l1.27-1.27a2 2 0 012.11-.45 12.84 12.84 0 002.81.7A2 2 0 0122 14.92v2z"/></svg>
+          Call Now
+        </a>
+        <a href="#appointment" class="btn btn-outline">Book Appointment</a>
+      </div>
+      <div class="hero-stats">
+        <div class="stat-item">
+          <div class="stat-num">4.9★</div>
+          <div class="stat-label">Avg Rating</div>
+        </div>
+        <div class="stat-item">
+          <div class="stat-num">320+</div>
+          <div class="stat-label">Reviews</div>
+        </div>
+        <div class="stat-item">
+          <div class="stat-num">10+</div>
+          <div class="stat-label">Years Serving</div>
+        </div>
+      </div>
+    </div>
+    <div class="hero-right" aria-hidden="true">
+      <div class="hero-img-placeholder">
+        <!-- Dental illustration SVG -->
+        <svg class="hero-illustration" viewBox="0 0 400 380" xmlns="http://www.w3.org/2000/svg" aria-label="South Texas Dental Clinic Interior - Clean and Professional">
+          <!-- Chair -->
+          <rect x="100" y="200" width="200" height="90" rx="20" fill="#b8dcff" opacity="0.6"/>
+          <rect x="130" y="160" width="140" height="60" rx="14" fill="#90c8ff" opacity="0.7"/>
+          <rect x="200" y="100" width="12" height="70" fill="#70b4f0" opacity="0.6"/>
+          <!-- Light arm -->
+          <line x1="206" y1="100" x2="290" y2="70" stroke="#70b4f0" stroke-width="8" stroke-linecap="round" opacity="0.6"/>
+          <circle cx="295" cy="68" r="18" fill="#fff" stroke="#1E90FF" stroke-width="3" opacity="0.8"/>
+          <circle cx="295" cy="68" r="8" fill="#1E90FF" opacity="0.6"/>
+          <!-- Tooth icon big -->
+          <path d="M160 270 Q155 240 165 225 Q175 210 200 210 Q225 210 235 225 Q245 240 240 270 Q235 290 220 295 Q210 300 200 295 Q190 300 180 295 Q165 290 160 270Z" fill="white" stroke="#1E90FF" stroke-width="3" opacity="0.9"/>
+          <path d="M185 270 Q183 260 188 255 Q193 250 200 252 Q207 250 212 255 Q217 260 215 270" fill="none" stroke="#90c8ff" stroke-width="2" opacity="0.7"/>
+          <!-- Cross/Plus motif -->
+          <rect x="60" y="60" width="8" height="40" rx="4" fill="#1E90FF" opacity="0.25"/>
+          <rect x="44" y="76" width="40" height="8" rx="4" fill="#1E90FF" opacity="0.25"/>
+          <rect x="310" y="150" width="6" height="30" rx="3" fill="#1E90FF" opacity="0.2"/>
+          <rect x="297" y="162" width="30" height="6" rx="3" fill="#1E90FF" opacity="0.2"/>
+          <!-- Circles decorative -->
+          <circle cx="70" cy="300" r="30" fill="#1E90FF" opacity="0.08"/>
+          <circle cx="340" cy="250" r="20" fill="#1E90FF" opacity="0.1"/>
+          <circle cx="320" cy="50" r="50" fill="#1E90FF" opacity="0.06"/>
+        </svg>
+      </div>
+      <!-- Floating cards -->
+      <div class="hero-card" aria-hidden="true">
+        <div class="card-icon">
+          <svg width="24" height="24" fill="none" stroke="#1E90FF" stroke-width="2" viewBox="0 0 24 24"><path d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z"/></svg>
+        </div>
+        <div>
+          <div class="card-text-top">Same-Day Appointments</div>
+          <div class="card-text-bot">Call us to get seen today</div>
+        </div>
+      </div>
+      <div class="hero-card2" aria-hidden="true">
+        <div class="stars">★★★★★</div>
+        <div class="card-text-top">4.9 / 5 on Google</div>
+        <div class="card-text-bot" style="font-size:0.75rem;color:#5a6a7a;">320+ patient reviews</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- TRUST HIGHLIGHTS -->
+  <section id="trust" aria-labelledby="trust-heading">
+    <div class="section-header">
+      <span class="section-label">Why Patients Trust Us</span>
+      <h2 class="section-title" id="trust-heading">Care You Can Count On</h2>
+      <p class="section-sub">We make every visit comfortable, clean, and efficient so you can get back to your life.</p>
+    </div>
+    <div class="trust-grid">
+      <div class="trust-card">
+        <div class="trust-icon">
+          <svg width="28" height="28" fill="none" stroke="#1E90FF" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 12l2-2m0 0l7-7 7 7M5 10v10a1 1 0 001 1h3m10-11l2 2m-2-2v10a1 1 0 01-1 1h-3m-6 0a1 1 0 001-1v-4a1 1 0 011-1h2a1 1 0 011 1v4a1 1 0 001 1m-6 0h6"/></svg>
+        </div>
+        <h3>Clean &amp; Hygienic Environment</h3>
+        <p>Hospital-grade sterilization protocols and spotless treatment rooms for your safety and peace of mind.</p>
+      </div>
+      <div class="trust-card">
+        <div class="trust-icon">
+          <svg width="28" height="28" fill="none" stroke="#1E90FF" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true"><path d="M17 20h5v-2a3 3 0 00-5.356-1.857M17 20H7m10 0v-2c0-.656-.126-1.283-.356-1.857M7 20H2v-2a3 3 0 015.356-1.857M7 20v-2c0-.656.126-1.283.356-1.857m0 0a5.002 5.002 0 019.288 0M15 7a3 3 0 11-6 0 3 3 0 016 0z"/></svg>
+        </div>
+        <h3>Friendly Staff</h3>
+        <p>Our warm, professional team treats every patient like family — anxious or not, you'll feel at ease.</p>
+      </div>
+      <div class="trust-card">
+        <div class="trust-icon">
+          <svg width="28" height="28" fill="none" stroke="#1E90FF" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
+        </div>
+        <h3>Fast Service &amp; Minimal Wait</h3>
+        <p>We respect your time — streamlined scheduling and efficient workflows mean you're in and out quickly.</p>
+      </div>
+      <div class="trust-card">
+        <div class="trust-icon">
+          <svg width="28" height="28" fill="none" stroke="#1E90FF" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 12l2 2 4-4M7.835 4.697a3.42 3.42 0 001.946-.806 3.42 3.42 0 014.438 0 3.42 3.42 0 001.946.806 3.42 3.42 0 013.138 3.138 3.42 3.42 0 00.806 1.946 3.42 3.42 0 010 4.438 3.42 3.42 0 00-.806 1.946 3.42 3.42 0 01-3.138 3.138 3.42 3.42 0 00-1.946.806 3.42 3.42 0 01-4.438 0 3.42 3.42 0 00-1.946-.806 3.42 3.42 0 01-3.138-3.138 3.42 3.42 0 00-.806-1.946 3.42 3.42 0 010-4.438 3.42 3.42 0 00.806-1.946 3.42 3.42 0 013.138-3.138z"/></svg>
+        </div>
+        <h3>Experienced Dentist</h3>
+        <p>Years of hands-on expertise backed by continued education, ensuring you receive the best dental care available.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- SERVICES -->
+  <section id="services" aria-labelledby="services-heading">
+    <div class="section-header">
+      <span class="section-label">What We Offer</span>
+      <h2 class="section-title" id="services-heading">Our Dental Services</h2>
+      <p class="section-sub">From routine cleanings to emergency care — we handle it all right here in Houston.</p>
+    </div>
+    <div class="services-grid">
+      <article class="service-card">
+        <div class="svc-icon">
+          <svg width="28" height="28" fill="none" stroke="#1E90FF" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2a4 4 0 014 4v4H8V6a4 4 0 014-4z"/><path d="M8 10v8a2 2 0 002 2h4a2 2 0 002-2v-8"/></svg>
+        </div>
+        <h3>Teeth Cleaning</h3>
+        <p>Professional teeth cleaning in Houston to remove plaque and keep your smile healthy.</p>
+        <a href="#appointment" class="btn btn-primary">Book Now</a>
+      </article>
+      <article class="service-card">
+        <div class="svc-icon">
+          <svg width="28" height="28" fill="none" stroke="#1E90FF" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v1m0 16v1M4.22 4.22l.707.707m12.02 12.02l.707.707M3 12h1m16 0h1M4.93 19.07l.707-.707M18.36 5.64l.707-.707"/><circle cx="12" cy="12" r="5"/></svg>
+        </div>
+        <h3>Whitening</h3>
+        <p>Professional teeth whitening in Houston for a noticeably brighter, confident smile.</p>
+        <a href="#appointment" class="btn btn-primary">Book Now</a>
+      </article>
+      <article class="service-card">
+        <div class="svc-icon">
+          <svg width="28" height="28" fill="none" stroke="#1E90FF" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="4"/><path d="M9 12h6M12 9v6"/></svg>
+        </div>
+        <h3>Fillings</h3>
+        <p>Tooth-colored composite fillings that restore strength and look completely natural.</p>
+        <a href="#appointment" class="btn btn-primary">Book Now</a>
+      </article>
+      <article class="service-card">
+        <div class="svc-icon">
+          <svg width="28" height="28" fill="none" stroke="#1E90FF" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true"><path d="M14.828 14.828a4 4 0 01-5.656 0M9 10h.01M15 10h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z"/></svg>
+        </div>
+        <h3>Extractions</h3>
+        <p>Safe, gentle tooth extractions performed with care and minimal discomfort.</p>
+        <a href="#appointment" class="btn btn-primary">Book Now</a>
+      </article>
+      <article class="service-card">
+        <div class="svc-icon">
+          <svg width="28" height="28" fill="none" stroke="#1E90FF" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true"><path d="M13 10V3L4 14h7v7l9-11h-7z"/></svg>
+        </div>
+        <h3>Emergency Care</h3>
+        <p>Dental emergencies can't wait. Call us for fast, same-day emergency dental care in Houston.</p>
+        <a href="tel:+17134515700" class="btn btn-primary">Call Now</a>
+      </article>
+    </div>
+  </section>
+
+  <!-- REVIEWS -->
+  <section id="reviews" aria-labelledby="reviews-heading">
+    <div class="section-header">
+      <span class="section-label">Patient Stories</span>
+      <h2 class="section-title" id="reviews-heading">What Our Patients Say</h2>
+      <p class="section-sub">Real reviews from real Houston patients who trust South Texas Dental.</p>
+    </div>
+    <div class="reviews-slider" role="list">
+      <article class="review-card" role="listitem">
+        <div class="review-stars" aria-label="5 out of 5 stars">★★★★★</div>
+        <p class="review-text">"The office is incredibly clean and the staff made me feel so welcome. I was in and out in no time. Best dental experience I've had in Houston!"</p>
+        <div class="reviewer">
+          <div class="reviewer-avatar" style="background:#1E90FF;" aria-hidden="true">MR</div>
+          <div>
+            <div class="reviewer-name">Maria R.</div>
+            <div class="reviewer-sub">Google Review</div>
+          </div>
+        </div>
+      </article>
+      <article class="review-card" role="listitem">
+        <div class="review-stars" aria-label="5 out of 5 stars">★★★★★</div>
+        <p class="review-text">"I had a dental emergency and they got me in the same day. The dentist was so calm and professional. The office was spotless — very impressed."</p>
+        <div class="reviewer">
+          <div class="reviewer-avatar" style="background:#0070e0;" aria-hidden="true">JT</div>
+          <div>
+            <div class="reviewer-name">James T.</div>
+            <div class="reviewer-sub">Google Review</div>
+          </div>
+        </div>
+      </article>
+      <article class="review-card" role="listitem">
+        <div class="review-stars" aria-label="5 out of 5 stars">★★★★★</div>
+        <p class="review-text">"Teeth whitening results were amazing! Very friendly staff and fast service. I never had to wait long. Highly recommend South Texas Dental to everyone."</p>
+        <div class="reviewer">
+          <div class="reviewer-avatar" style="background:#00b4d8;" aria-hidden="true">AL</div>
+          <div>
+            <div class="reviewer-name">Amanda L.</div>
+            <div class="reviewer-sub">Google Review</div>
+          </div>
+        </div>
+      </article>
+      <article class="review-card" role="listitem">
+        <div class="review-stars" aria-label="5 out of 5 stars">★★★★★</div>
+        <p class="review-text">"Affordable, efficient, and the team truly cares. I've been coming here for years and have never been disappointed. The whole family comes here now!"</p>
+        <div class="reviewer">
+          <div class="reviewer-avatar" style="background:#0096c7;" aria-hidden="true">CG</div>
+          <div>
+            <div class="reviewer-name">Carlos G.</div>
+            <div class="reviewer-sub">Google Review</div>
+          </div>
+        </div>
+      </article>
+    </div>
+  </section>
+
+  <!-- WHY CHOOSE US -->
+  <section id="why" aria-labelledby="why-heading">
+    <div class="section-header">
+      <span class="section-label">Why Choose Us</span>
+      <h2 class="section-title" id="why-heading">Why Choose South Texas Dental</h2>
+      <p class="section-sub">We combine modern technology with genuine care to give you the best dental experience in Houston.</p>
+    </div>
+    <div class="why-grid">
+      <div class="why-card">
+        <div class="why-icon">
+          <svg width="26" height="26" fill="none" stroke="#1E90FF" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 7V3m8 4V3m-9 8h10M5 21h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v12a2 2 0 002 2z"/></svg>
+        </div>
+        <h3>Same-Day Appointments</h3>
+        <p>No long waits. We work hard to see you the same day you call — especially for emergencies.</p>
+      </div>
+      <div class="why-card">
+        <div class="why-icon">
+          <svg width="26" height="26" fill="none" stroke="#1E90FF" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 8c-1.657 0-3 .895-3 2s1.343 2 3 2 3 .895 3 2-1.343 2-3 2m0-8c1.11 0 2.08.402 2.599 1M12 8V7m0 1v8m0 0v1m0-1c-1.11 0-2.08-.402-2.599-1M21 12a9 9 0 11-18 0 9 9 0 0118 0z"/></svg>
+        </div>
+        <h3>Affordable Care</h3>
+        <p>Quality dental care shouldn't break the bank. We offer competitive pricing and flexible payment options.</p>
+      </div>
+      <div class="why-card">
+        <div class="why-icon">
+          <svg width="26" height="26" fill="none" stroke="#1E90FF" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true"><path d="M9.75 17L9 20l-1 1h8l-1-1-.75-3M3 13h18M5 17h14a2 2 0 002-2V5a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z"/></svg>
+        </div>
+        <h3>Modern Equipment</h3>
+        <p>We invest in the latest dental technology to deliver more accurate, comfortable, and efficient treatments.</p>
+      </div>
+      <div class="why-card">
+        <div class="why-icon">
+          <svg width="26" height="26" fill="none" stroke="#1E90FF" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true"><path d="M4.318 6.318a4.5 4.5 0 000 6.364L12 20.364l7.682-7.682a4.5 4.5 0 00-6.364-6.364L12 7.636l-1.318-1.318a4.5 4.5 0 00-6.364 0z"/></svg>
+        </div>
+        <h3>Comfortable Experience</h3>
+        <p>From the waiting room to the treatment chair, we design every detail to help you relax and feel at ease.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- APPOINTMENT FORM -->
+  <section id="appointment" aria-labelledby="appointment-heading">
+    <div class="section-header">
+      <span class="section-label">Get Started</span>
+      <h2 class="section-title" id="appointment-heading">Book Your Appointment</h2>
+      <p class="section-sub">Fill out the form below and we'll confirm your appointment as soon as possible.</p>
+    </div>
+    <div class="form-wrapper" role="form" aria-label="Appointment booking form">
+      <div class="form-grid">
+        <div class="form-group">
+          <label for="name">Full Name</label>
+          <input type="text" id="name" name="name" placeholder="Jane Smith" autocomplete="name" required />
+        </div>
+        <div class="form-group">
+          <label for="phone">Phone Number</label>
+          <input type="tel" id="phone" name="phone" placeholder="(713) 000-0000" autocomplete="tel" required />
+        </div>
+        <div class="form-group">
+          <label for="service">Service</label>
+          <select id="service" name="service" required>
+            <option value="" disabled selected>Select a service...</option>
+            <option value="cleaning">Teeth Cleaning</option>
+            <option value="whitening">Whitening</option>
+            <option value="fillings">Fillings</option>
+            <option value="extraction">Extractions</option>
+            <option value="emergency">Emergency Care</option>
+          </select>
+        </div>
+        <div class="form-group">
+          <label for="date">Preferred Date</label>
+          <input type="date" id="date" name="date" required />
+        </div>
+        <div class="form-submit">
+          <button type="button" class="btn-submit" onclick="handleSubmit()">Book My Appointment →</button>
+          <p class="form-note">🔒 Your info is private and secure. We'll call to confirm your visit.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- CTA BANNER -->
+  <section id="cta" aria-label="Call to action">
+    <h2>Book your visit today — fast and easy</h2>
+    <p>Join hundreds of Houston patients who trust South Texas Dental for all their dental care needs.</p>
+    <div style="display:flex;gap:14px;justify-content:center;flex-wrap:wrap;">
+      <a href="#appointment" class="btn btn-white">Book Appointment</a>
+      <a href="tel:+17134515700" class="btn" style="background:rgba(255,255,255,0.15);color:white;border:2px solid rgba(255,255,255,0.4);" aria-label="Call us now">📞 Call 713-451-5700</a>
+    </div>
+  </section>
+
+  <!-- FOOTER -->
+  <footer>
+    <div class="footer-grid">
+      <div class="footer-brand">
+        <a href="#" class="nav-logo" aria-label="South Texas Dental Home">
+          <div class="nav-logo-icon" aria-hidden="true">
+            <svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path d="M12 2C8 2 5 5 5 9c0 2.5 1 4.5 2 6.5C8.5 18.5 9 21 9 21h1.5c0 0-.5-3.5 1.5-3.5s1.5 3.5 1.5 3.5H15c0 0 .5-2.5 2-5.5C18 13.5 19 11.5 19 9c0-4-3-7-7-7z" fill="white"/></svg>
+          </div>
+          <span class="nav-logo-text">South Texas <span>Dental</span></span>
+        </a>
+        <p>Providing fast, clean, and professional dental care to Houston families since 2014.</p>
+      </div>
+      <div class="footer-col">
+        <h4>Services</h4>
+        <ul>
+          <li><a href="#services">Teeth Cleaning</a></li>
+          <li><a href="#services">Whitening</a></li>
+          <li><a href="#services">Fillings</a></li>
+          <li><a href="#services">Extractions</a></li>
+          <li><a href="#services">Emergency Care</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h4>Contact Us</h4>
+        <div class="footer-contact">
+          <div class="contact-item">
+            <svg width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true"><path d="M17.657 16.657L13.414 20.9a1.998 1.998 0 01-2.827 0l-4.244-4.243a8 8 0 1111.314 0z"/><path d="M15 11a3 3 0 11-6 0 3 3 0 016 0z"/></svg>
+            <span>12052 East Fwy, Houston, TX</span>
+          </div>
+          <div class="contact-item">
+            <svg width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true"><path d="M22 16.92v3a2 2 0 01-2.18 2 19.79 19.79 0 01-8.63-3.07A19.5 19.5 0 013.07 8.81 19.79 19.79 0 01.9 2.18 2 2 0 012.86.02h3a2 2 0 012 1.72 12.84 12.84 0 00.7 2.81 2 2 0 01-.45 2.11L7.09 7.91a16 16 0 006 6l1.27-1.27a2 2 0 012.11-.45 12.84 12.84 0 002.81.7A2 2 0 0122 14.92v2z"/></svg>
+            <a href="tel:+17134515700" aria-label="Call South Texas Dental">+1 713-451-5700</a>
+          </div>
+          <div class="contact-item">
+            <svg width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
+            <span>Mon–Sat: 8AM – 6PM</span>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <p>© 2025 South Texas Dental. All rights reserved.</p>
+      <div class="footer-links">
+        <a href="#">Privacy Policy</a>
+        <a href="#">Terms of Service</a>
+      </div>
+    </div>
+  </footer>
+
+  <!-- STICKY CALL BUTTON (mobile only) -->
+  <a href="tel:+17134515700" class="sticky-call" aria-label="Call South Texas Dental">
+    <svg width="18" height="18" fill="none" stroke="white" stroke-width="2.5" viewBox="0 0 24 24" aria-hidden="true"><path d="M22 16.92v3a2 2 0 01-2.18 2 19.79 19.79 0 01-8.63-3.07A19.5 19.5 0 013.07 8.81 19.79 19.79 0 01.9 2.18 2 2 0 012.86.02h3a2 2 0 012 1.72 12.84 12.84 0 00.7 2.81 2 2 0 01-.45 2.11L7.09 7.91a16 16 0 006 6l1.27-1.27a2 2 0 012.11-.45 12.84 12.84 0 002.81.7A2 2 0 0122 14.92v2z"/></svg>
+    Call Now
+  </a>
+
+  <script>
+    // Sticky nav shadow on scroll
+    window.addEventListener('scroll', () => {
+      document.getElementById('navbar').classList.toggle('scrolled', window.scrollY > 20);
+    });
+
+    // Hamburger menu
+    const btn = document.getElementById('hamburgerBtn');
+    const menu = document.getElementById('mobileMenu');
+    btn.addEventListener('click', () => {
+      const open = menu.classList.toggle('open');
+      btn.setAttribute('aria-expanded', open);
+    });
+    function closeMenu() { menu.classList.remove('open'); btn.setAttribute('aria-expanded', false); }
+
+    // Set min date for date picker
+    document.getElementById('date').min = new Date().toISOString().split('T')[0];
+
+    // Form submit handler (frontend demo)
+    function handleSubmit() {
+      const name = document.getElementById('name').value.trim();
+      const phone = document.getElementById('phone').value.trim();
+      const service = document.getElementById('service').value;
+      const date = document.getElementById('date').value;
+
+      if (!name || !phone || !service || !date) {
+        alert('Please fill in all fields to book your appointment.');
+        return;
+      }
+      // Demo confirmation
+      const svcLabel = document.getElementById('service').options[document.getElementById('service').selectedIndex].text;
+      const dateStr = new Date(date + 'T12:00:00').toLocaleDateString('en-US', { weekday: 'long', year: 'numeric', month: 'long', day: 'numeric' });
+      alert(`✅ Thank you, ${name}!\n\nYour appointment request for ${svcLabel} on ${dateStr} has been received.\n\nWe'll call ${phone} to confirm. See you soon!`);
+      document.getElementById('name').value = '';
+      document.getElementById('phone').value = '';
+      document.getElementById('service').value = '';
+      document.getElementById('date').value = '';
+    }
+
+    // Reveal animation on scroll
+    const observer = new IntersectionObserver((entries) => {
+      entries.forEach(e => {
+        if (e.isIntersecting) {
+          e.target.style.opacity = 1;
+          e.target.style.transform = 'translateY(0)';
+        }
+      });
+    }, { threshold: 0.12 });
+
+    document.querySelectorAll('.trust-card, .service-card, .why-card, .review-card').forEach(el => {
+      el.style.opacity = 0;
+      el.style.transform = 'translateY(24px)';
+      el.style.transition = 'opacity 0.5s ease, transform 0.5s ease';
+      observer.observe(el);
+    });
+  </script>
+</body>
+</html>
